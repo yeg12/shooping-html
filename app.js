@@ -120,7 +120,7 @@ const Mart = [
     img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScyLb7K_CaMpitopgKC-b1c99D8qEfUlDwUShFxIPaIw&s"
   }
 ];
-
+let cart = [];
 function inject(items){
     const container = document.querySelector(".container");
     container.insertAdjacentHTML(
