@@ -152,3 +152,18 @@ buttons.forEach((button) => button.addEventListener("click", function(event){
     console.log(event.target.closest("button").getAttribute("data-item"));
 }),
 );
+function showCart() {
+  document.querySelector(".pop").style.display = "flex";
+
+}
+showCart(); 
+
+function AddToCart(){
+   for (let i = 0; i < ITEMS.length; i++) {
+    if (ITEMS[i] && ITEMS[i].name === v) {
+      x.push(ITEMS[i].name);
+      cost += Number(ITEMS[i].price); 
+    }
+  }
+}
+
