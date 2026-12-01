@@ -165,6 +165,6 @@ function AddToCart(v) {
     }
   }
 
-  showCart();
+  AddToCart();
 }
 
