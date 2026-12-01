@@ -158,12 +158,13 @@ function showCart() {
 }
 showCart(); 
 
-function AddToCart(){
-   for (let i = 0; i < ITEMS.length; i++) {
-    if (ITEMS[i] && ITEMS[i].name === v) {
-      x.push(ITEMS[i].name);
-      cost += Number(ITEMS[i].price); 
+function AddToCart(v) {
+  for (let i = 0; i < Mart.length; i++) {
+    if (Mart[i].name === v) {
+      cart.push(Mart[i]);
     }
   }
+
+  showCart();
 }
 
