@@ -120,51 +120,48 @@ const Mart = [
     img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScyLb7K_CaMpitopgKC-b1c99D8qEfUlDwUShFxIPaIw&s"
   }
 ];
+
 let cart = [];
-function inject(items){
-    const container = document.querySelector(".container");
-    container.insertAdjacentHTML(
-            "beforeend",
+const container = document.querySelector(".container");
+
+function inject(items) {
+  container.insertAdjacentHTML(
+    "beforeend",
     `<div class="card" data-item="${items.types}">
-        <h2 class="card-header">${items.name}</h2>
-        <img class ="img" src="${items.img}" alt="" />
-        <p>$${items.price}</p>
-        <button class="btn"> add to cart</button>
-      </div> `,
-    );
-};
+      <h2 class="card-header">${items.name}</h2>
+      <img class="img" src="${items.img}" alt="" />
+      <p>$${items.price}</p>
+      <button class="btn">add to cart</button>
+    </div>`
+  );
+}
 
 Mart.forEach(inject);
 
-function filterItems(filter){
-    const items = document.querySelectorAll("[data-item]");
-    items.forEach((item) => {
-        if(item.getAttribute("data-item") === filter || filter === "all"){
-            item.style.display = "block";
-        } else {
-            item.style.display = "none";
-        }
-    })
-};
+function filterItems(filter) {
+  const items = document.querySelectorAll("[data-item]");
+  items.forEach((item) => {
+    if (item.getAttribute("data-item") === filter || filter === "all") {
+      item.style.display = "block";
+    } else {
+      item.style.display = "none";
+    }
+  });
+}
 
-const buttons = document.querySelectorAll("button");
-buttons.forEach((button) => button.addEventListener("click", function(event){
-    console.log(event.target.closest("button").getAttribute("data-item"));
-}),
-);
+container.addEventListener("click", (event) => {
+  const btn = event.target.closest(".btn");
+  if (!btn) return;
+
+  const name = btn.closest(".card").querySelector(".card-header").textContent;
+  const item = Mart.find((product) => product.name === name);
+
+  if (item) {
+    cart.push(item);
+    console.log(cart);
+  }
+});
+
 function showCart() {
   document.querySelector(".pop").style.display = "flex";
-
 }
-showCart(); 
-
-function AddToCart(v) {
-  for (let i = 0; i < Mart.length; i++) {
-    if (Mart[i].name === v) {
-      cart.push(Mart[i]);
-    }
-  }
-
-  AddToCart();
-}
-
