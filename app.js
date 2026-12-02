@@ -121,16 +121,16 @@ const Mart = [
   }
 ];
 
-let cart = [];
 const container = document.querySelector(".container");
+const cart = document.querySelector(".cart-items");
 
 function inject(items) {
   container.insertAdjacentHTML(
     "beforeend",
-    `<div class="card" data-item="${items.types}">
+    `<div class="card" data-item="${items.name}" data-category="${items.types}">
       <h2 class="card-header">${items.name}</h2>
-      <img class="img" src="${items.img}" alt="" />
-      <p>$${items.price}</p>
+      <img class="img" src="${items.img}" alt="${items.name}" />
+      <p>$${items.price.toFixed(2)}</p>
       <button class="btn">add to cart</button>
     </div>`
   );
@@ -138,30 +138,56 @@ function inject(items) {
 
 Mart.forEach(inject);
 
-function filterItems(filter) {
-  const items = document.querySelectorAll("[data-item]");
-  items.forEach((item) => {
-    if (item.getAttribute("data-item") === filter || filter === "all") {
-      item.style.display = "block";
-    } else {
-      item.style.display = "none";
-    }
+function filterItems(category) {
+  document.querySelectorAll(".card").forEach((card) => {
+    const itemCategory = card.getAttribute("data-category");
+    card.style.display = category === itemCategory || category === "All" ? "" : "none";
   });
 }
 
+let inCart = [];
+
 container.addEventListener("click", (event) => {
-  const btn = event.target.closest(".btn");
-  if (!btn) return;
+  const button = event.target.closest(".btn");
+  if (!button) return;
 
-  const name = btn.closest(".card").querySelector(".card-header").textContent;
-  const item = Mart.find((product) => product.name === name);
+  const card = button.closest(".card");
+  const selectedItem = card?.getAttribute("data-item");
+  const addedItem = Mart.find((item) => item.name === selectedItem);
 
-  if (item) {
-    cart.push(item);
-    console.log(cart);
-  }
+  if (!addedItem) return;
+  inCart.push(addedItem);
+  showCart();
 });
 
 function showCart() {
-  document.querySelector(".pop").style.display = "flex";
+  const showTotal = document.querySelector(".total");
+  cart.innerHTML = "";
+  let total = 0;
+
+  inCart.forEach((item, index) => {
+    cart.insertAdjacentHTML(
+      "beforeend",
+      `<div class="cart-item" data-index="${index}">
+        <h3>${item.name}</h3>
+        <p>$${item.price.toFixed(2)}</p>
+        <button class="btn-remove">Remove</button>
+      </div>`
+    );
+    total += item.price;
+  });
+
+  showTotal.textContent = `Total: $${total.toFixed(2)}`;
 }
+
+cart.addEventListener("click", (event) => {
+  const removeBtn = event.target.closest(".btn-remove");
+  if (!removeBtn) return;
+
+  const cartItem = removeBtn.closest(".cart-item");
+  const index = Number(cartItem?.getAttribute("data-index"));
+  if (Number.isInteger(index) && index >= 0) {
+    inCart.splice(index, 1);
+    showCart();
+  }
+});

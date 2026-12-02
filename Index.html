@@ -1,26 +1,33 @@
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Supermarket</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <h1 class = "hero">Supermarket</h1>
+    <h1 class="hero">Supermarket</h1>
+
     <div class="filter">
-    <button onclick="filterItems('all')">all</button>
-    <button onclick="filterItems('fruit')">fruit</button>
-    <button onclick="filterItems('vegetable')">vegatable</button>
-    <button onclick="filterItems('fish')">fih</button>
-    <button onclick="filterItems('crustacean')">creastean</button>
-    <button onclick="filterItems('clam')">clam</button>
-    <button onclick="filterItems('meat')">meet</button>
-    <button onclick="filterItems('drink')">drink</button>
-  
+      <button onclick="filterItems('all')">all</button>
+      <button onclick="filterItems('fruit')">fruit</button>
+      <button onclick="filterItems('vegetable')">vegatable</button>
+      <button onclick="filterItems('fish')">fih</button>
+      <button onclick="filterItems('crustacean')">creasteusean</button>
+      <button onclick="filterItems('clam')">clam</button>
+      <button onclick="filterItems('meat')">meet</button>
+      <button onclick="filterItems('drink')">drink</button>
+    </div>
+
     <div class="container"></div>
+
     <div class="cart">
       <h2>Cart</h2>
-      </div>
+      <div class="cart-items"></div>
+      <p class="total">Total: $0.00</p>
+    </div>
+
     <script src="app.js"></script>
   </body>
 </html>
