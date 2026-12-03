@@ -41,7 +41,7 @@ body{
   background-image: url(https://images.squarespace-cdn.com/content/v1/538bdee5e4b0db4eab0960f9/1420758090026-EKWDB4WV52OR7F9WDBKX/IMG_0261.JPG);
   background-size: cover;
   background-attachment: fixed;
-  background-position: center;
+  color: #FFB800;
 }
 .cart {
  width: 100%;
@@ -49,6 +49,12 @@ body{
  text-align: center;
  align-items: center;
 }
-.btn{
-  width: 100px;
+
+.cart {
+  color: #CC000E;
+  background-color: #FFB800;
+}
+.filter button {
+  height: 30px;
+  border-radius: 150rem;
 }
