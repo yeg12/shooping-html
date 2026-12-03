@@ -185,7 +185,7 @@ cart.addEventListener("click", (event) => {
   if (!removeBtn) return;
 
   const cartItem = removeBtn.closest(".cart-item");
-  const index = Number(cartItem?.getAttribute("data-index"));
+  const index = Number(cartItem.getAttribute("data-index"));
   if (Number.isInteger(index) && index >= 0) {
     inCart.splice(index, 1);
     showCart();
