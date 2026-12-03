@@ -141,22 +141,22 @@ Mart.forEach(inject);
 function filterItems(category) {
   document.querySelectorAll(".card").forEach((card) => {
     const itemCategory = card.getAttribute("data-category");
-    card.style.display = category === itemCategory || category === "All" ? "" : "none";
+    card.style.display = category === itemCategory || category === "All" ; "none";
   });
 }
 
-let inCart = [];
+let Cart = [];
 
 container.addEventListener("click", (event) => {
   const button = event.target.closest(".btn");
   if (!button) return;
 
   const card = button.closest(".card");
-  const selectedItem = card?.getAttribute("data-item");
+  const selectedItem = card.getAttribute("data-item");
   const addedItem = Mart.find((item) => item.name === selectedItem);
 
   if (!addedItem) return;
-  inCart.push(addedItem);
+  Cart.push(addedItem);
   showCart();
 });
 
@@ -165,7 +165,7 @@ function showCart() {
   cart.innerHTML = "";
   let total = 0;
 
-  inCart.forEach((item, index) => {
+  Cart.forEach((item, index) => {
     cart.insertAdjacentHTML(
       "beforeend",
       `<div class="cart-item" data-index="${index}">
@@ -175,19 +175,14 @@ function showCart() {
       </div>`
     );
     total += item.price;
+
   });
 
   showTotal.textContent = `Total: $${total.toFixed(2)}`;
 }
-
-cart.addEventListener("click", (event) => {
-  const removeBtn = event.target.closest(".btn-remove");
-  if (!removeBtn) return;
-
-  const cartItem = removeBtn.closest(".cart-item");
-  const index = Number(cartItem.getAttribute("data-index"));
-  if (Number.isInteger(index) && index >= 0) {
-    inCart.splice(index, 1);
-    showCart();
-  }
-});
+const Remove = document.querySelectorAll(".btn-remove");
+Remove.forEach(button) => button.addEventListener("click", function(event){
+  let RemoveItem= event.target.closest(".cart-items").getAttribute("data-item");
+  Cart= cart.filter(item => item.name ! ==RemoveItem);
+  showCart();
+})
